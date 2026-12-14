@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Book Appointment | DocCare{% endblock %}
+
+{% block content %}
+<div class="container page-wrap">
+    <a href="{{ url_for('doctors') }}" class="back-link">&lsaquo; Back to Doctors</a>
+
+    <form method="POST" action="{{ url_for('book') }}" class="booking-layout" id="bookingForm">
+        <!-- Left summary card -->
+        <aside class="card booking-summary">
+            <h3>Appointment Details</h3>
+            <div class="summary-doc">
+                <img id="summaryDocImg" src="{{ url_for('static', filename='images/' + doctors[0].image) if doctors else '' }}" alt="Doctor">
+                <div>
+                    <strong id="summaryDocName">{{ doctors[0].name if doctors else '' }}</strong>
+                    <span id="summaryDocSpec" class="doc-spec">{{ doctors[0].specialization if doctors else '' }}</span>
+                </div>
+            </div>
+
+            <div class="summary-rows">
+                <div class="summary-row">
+                    <span>Date</span>
+                    <strong id="summaryDate">{{ today }}</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Time</span>
+                    <strong id="summaryTime">Not selected</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Consultation Fee</span>
+                    <strong id="summaryFee">Rs. {{ doctors[0].consultation_fee if doctors else 0 }}</strong>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right selection card -->
+        <section class="card booking-picker">
+            <h3>Select Doctor, Date &amp; Time</h3>
+
+            <div class="form-group">
+                <label for="doctor_id">Doctor</label>
+                <select id="doctor_id" name="doctor_id" required class="input-control">
+                    {% for doc in doctors %}
+                        <option
+                            value="{{ doc.id }}"
+                            data-name="{{ doc.name }}"
+                            data-spec="{{ doc.specialization }}"
+                            data-fee="{{ doc.consultation_fee }}"
+                            data-img="{{ url_for('static', filename='images/' + doc.image) }}"
+                            {% if selected_doctor_id|string == doc.id|string %}selected{% endif %}
+                        >
+                            {{ doc.name }} — {{ doc.specialization }} (Rs. {{ doc.consultation_fee }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="appointment_date">Select Date</label>
+                <input type="date" id="appointment_date" name="appointment_date" required min="{{ today }}" value="{{ today }}" class="input-control">
+            </div>
+
+            <div class="form-group">
+                <label>Select Time</label>
+                <input type="hidden" id="time_slot" name="time_slot" required>
+                <div class="slot-grid" id="slotGrid">
+                    {% for slot in time_slots %}
+                        <button type="button" class="slot-btn" data-slot="{{ slot }}">{{ slot }}</button>
+                    {% endfor %}
+                </div>
+                <small id="slotStatus" class="hint-text">Click an available time slot above.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="reason">Reason for Visit (Optional)</label>
+                <textarea id="reason" name="reason" rows="2" maxlength="255" placeholder="Describe your symptoms or consultation reason" class="input-control"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Confirm Appointment</button>
+        </section>
+    </form>
+</div>
+{% endblock %}

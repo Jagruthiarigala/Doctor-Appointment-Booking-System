@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Register | DocCare{% endblock %}
+
+{% block content %}
+<div class="container page-wrap">
+    <div class="auth-split card">
+        <div class="auth-side-banner">
+            <h2>Create Your Account</h2>
+            <p>Join DocCare today and take the first step towards easier, faster healthcare booking.</p>
+            <img src="{{ url_for('static', filename='images/hero-doctor.svg') }}" alt="DocCare Registration" class="banner-doc-img">
+        </div>
+
+        <div class="auth-form-pane">
+            <h2>Register</h2>
+            <form method="POST" action="{{ url_for('register') }}" id="registerForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Enter your full name" class="input-control">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email" class="input-control">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" title="Enter a 10-digit phone number" placeholder="Enter your phone number" class="input-control">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required minlength="6" placeholder="Enter your password" class="input-control">
+                </div>
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" required minlength="6" placeholder="Confirm your password" class="input-control">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Register</button>
+            </form>
+            <p class="form-footer">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

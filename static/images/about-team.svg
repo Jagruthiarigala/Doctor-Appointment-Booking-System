@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380">
+  <defs>
+    <linearGradient id="teamBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#ccfbf1"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="380" rx="22" fill="url(#teamBg)"/>
+  <circle cx="110" cy="86" r="44" fill="#ffffff" opacity="0.45"/>
+  <circle cx="505" cy="94" r="56" fill="#99f6e4" opacity="0.45"/>
+
+  <!-- Left Female Doctor (Faceless) -->
+  <path d="M114 148c0-30 20-50 44-50s44 20 44 50v36h-88v-36z" fill="#3b2f2f"/>
+  <rect x="146" y="176" width="24" height="26" rx="8" fill="#eab892"/>
+  <ellipse cx="158" cy="144" rx="31" ry="36" fill="#f3c5a0"/>
+  <path d="M126 134c4-22 18-36 34-36s28 14 30 34c-10-10-22-12-34-10-12 2-20 6-30 12z" fill="#3b2f2f"/>
+  <path d="M74 380c6-90 34-174 84-174s78 84 84 174H74z" fill="#0284c7"/>
+  <path d="M68 380c6-92 32-176 76-178l14 48 14-48c44 2 70 86 76 178H68z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+
+  <!-- Right Female Doctor (Faceless) -->
+  <path d="M398 148c0-30 20-50 44-50s44 20 44 50v36h-88v-36z" fill="#2b2d42"/>
+  <rect x="430" y="176" width="24" height="26" rx="8" fill="#eab892"/>
+  <ellipse cx="442" cy="144" rx="31" ry="36" fill="#f5cca8"/>
+  <path d="M410 134c4-22 18-36 34-36s28 14 30 34c-10-10-22-12-34-10-12 2-20 6-30 12z" fill="#2b2d42"/>
+  <path d="M358 380c6-90 34-174 84-174s78 84 84 174H358z" fill="#0d9488"/>
+  <path d="M352 380c6-92 32-176 76-178l14 48 14-48c44 2 70 86 76 178H352z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+
+  <!-- Center Male Doctor (Faceless) -->
+  <rect x="284" y="160" width="32" height="34" rx="10" fill="#e5b38c"/>
+  <ellipse cx="300" cy="122" rx="38" ry="44" fill="#f1c29b"/>
+  <path d="M260 116c0-30 17-50 40-50s40 20 40 50c-6-17-17-26-40-26s-34 9-40 26z" fill="#1e293b"/>
+  <path d="M196 380c8-100 42-186 104-186s96 86 104 186H196z" fill="#e0f2fe"/>
+  <path d="M294 202l6 72 6-72z" fill="#0d9488"/>
+  <path d="M186 380c8-102 38-190 94-192l20 66 20-66c56 2 86 90 94 192H186z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M280 188l20 68-26-10-8-34 14-24z" fill="#e2e8f0"/>
+  <path d="M320 188l-20 68 26-10 8-34-14-24z" fill="#e2e8f0"/>
+  <!-- Center Stethoscope -->
+  <path d="M268 196c-14 38-10 76 12 92" fill="none" stroke="#113038" stroke-width="6" stroke-linecap="round"/>
+  <path d="M332 196c14 38 10 76-12 92" fill="none" stroke="#113038" stroke-width="6" stroke-linecap="round"/>
+  <path d="M280 288c14 8 26 8 40 0" fill="none" stroke="#113038" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="300" cy="304" r="12" fill="#113038"/>
+  <circle cx="300" cy="304" r="6" fill="#5eead4"/>
+</svg>

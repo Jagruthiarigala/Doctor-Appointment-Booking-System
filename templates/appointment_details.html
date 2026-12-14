@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Appointment Details | DocCare{% endblock %}
+
+{% block content %}
+<div class="container page-wrap">
+    <div class="section-header">
+        <h1>Appointment Details</h1>
+        <a href="{{ url_for('appointments') }}" class="back-link">&lsaquo; Back to Appointments</a>
+    </div>
+
+    <div class="card details-card">
+        <div class="details-doc-head">
+            <img src="{{ url_for('static', filename='images/' + appt.image) }}" alt="{{ appt.doctor_name }}">
+            <div>
+                <h2>{{ appt.doctor_name }}</h2>
+                <p class="doc-spec">{{ appt.specialization }}</p>
+                <div class="doc-rating">&#11088; {{ appt.rating }} <span>({{ appt.reviews_count }} Reviews)</span></div>
+            </div>
+        </div>
+
+        <div class="details-rows">
+            <div class="detail-row"><span>Patient</span><strong>{{ appt.patient_name }}</strong></div>
+            <div class="detail-row"><span>Date</span><strong>{{ appt.appointment_date }}</strong></div>
+            <div class="detail-row"><span>Time</span><strong>{{ appt.time_slot }}</strong></div>
+            <div class="detail-row"><span>Consultation Fee</span><strong>Rs. {{ appt.consultation_fee }}</strong></div>
+            <div class="detail-row">
+                <span>Status</span>
+                <span class="status-badge status-{{ appt.status | lower }}">{{ appt.status }}</span>
+            </div>
+            {% if appt.reason %}
+            <div class="detail-row"><span>Reason</span><strong>{{ appt.reason }}</strong></div>
+            {% endif %}
+        </div>
+
+        {% if appt.status != 'Cancelled' %}
+        <div class="details-actions">
+            <form method="POST" action="{{ url_for('cancel_appointment', appointment_id=appt.id) }}" class="cancel-form">
+                <button type="submit" class="btn btn-danger-outline">Cancel Appointment</button>
+            </form>
+            <button type="button" class="btn btn-primary" id="toggleRescheduleBtn">Reschedule</button>
+        </div>
+
+        <form method="POST" action="{{ url_for('reschedule_appointment', appointment_id=appt.id) }}" class="reschedule-panel" id="reschedulePanel" style="display: none;">
+            <h4>Choose New Date &amp; Time</h4>
+            <div class="reschedule-grid">
+                <input type="date" name="appointment_date" required min="{{ today }}" value="{{ appt.appointment_date }}" class="input-control">
+                <select name="time_slot" required class="input-control">
+                    {% for slot in time_slots %}
+                        <option value="{{ slot }}" {% if slot == appt.time_slot %}selected{% endif %}>{{ slot }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+        </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

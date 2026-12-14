@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Our Doctors | DocCare{% endblock %}
+
+{% block content %}
+<div class="container page-wrap">
+    <div class="page-head">
+        <h1>Our Doctors</h1>
+        <p>Find and book an appointment with our qualified specialists.</p>
+    </div>
+
+    <form method="GET" action="{{ url_for('doctors') }}" class="search-panel card">
+        <input type="text" name="q" id="doctorSearch" value="{{ search_query }}" placeholder="Search doctors by name or specialization..." class="input-control">
+        <select name="spec" id="specFilter" class="input-control">
+            <option value="">All Specializations</option>
+            {% for spec in specializations %}
+                <option value="{{ spec }}" {% if selected_spec == spec %}selected{% endif %}>{{ spec }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    {% if doctors %}
+        <div class="doctor-grid" id="doctorGrid">
+            {% for doc in doctors %}
+            <article class="card doctor-card" data-name="{{ doc.name | lower }}" data-spec="{{ doc.specialization }}">
+                <div class="doctor-thumb">
+                    <img src="{{ url_for('static', filename='images/' + doc.image) }}" alt="{{ doc.name }}">
+                </div>
+                <div class="doctor-card-body">
+                    <h3>{{ doc.name }}</h3>
+                    <p class="doc-spec">{{ doc.specialization }}</p>
+                    <div class="doc-rating">&#11088; {{ doc.rating }} <span>({{ doc.reviews_count }} Reviews)</span></div>
+                    <a href="{{ url_for('doctor_profile', doctor_id=doc.id) }}" class="btn btn-primary btn-block">View Profile</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card empty-card">
+            <p>No doctors matched your search criteria.</p>
+            <a href="{{ url_for('doctors') }}" class="btn btn-outline">Reset Filters</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

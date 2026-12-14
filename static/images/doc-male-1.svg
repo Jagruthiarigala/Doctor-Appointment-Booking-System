@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360">
+  <rect width="360" height="360" fill="#eef5f7"/>
+  <circle cx="180" cy="180" r="145" fill="#d9eef2" opacity="0.7"/>
+  <!-- Neck -->
+  <rect x="163" y="166" width="34" height="36" rx="10" fill="#e5b38c"/>
+  <!-- Faceless Head -->
+  <ellipse cx="180" cy="128" rx="40" ry="46" fill="#f1c29b"/>
+  <!-- Short Hair -->
+  <path d="M138 122c0-32 18-54 42-54 24 0 42 22 42 54-6-18-18-28-42-28-24 0-36 10-42 28z" fill="#1e293b"/>
+  <path d="M144 98c12-16 32-22 52-16 14 4 24 14 26 28-14-10-30-14-50-12-12 1-20 4-28 0z" fill="#1e293b"/>
+  <!-- Shirt + Tie + White Coat -->
+  <path d="M74 360c6-92 38-168 106-168s100 76 106 168H74z" fill="#e0f2fe"/>
+  <path d="M174 202l6 72 6-72z" fill="#0d9488"/>
+  <path d="M62 360c6-96 34-174 96-176l22 66 22-66c62 2 90 80 96 176H62z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M158 184l22 68-28-10-8-34 14-24z" fill="#e2e8f0"/>
+  <path d="M202 184l-22 68 28-10 8-34-14-24z" fill="#e2e8f0"/>
+  <!-- Stethoscope -->
+  <path d="M146 192c-14 36-10 74 12 90" fill="none" stroke="#113038" stroke-width="6" stroke-linecap="round"/>
+  <path d="M214 192c14 36 10 74-12 90" fill="none" stroke="#113038" stroke-width="6" stroke-linecap="round"/>
+  <path d="M158 282c14 8 30 8 44 0" fill="none" stroke="#113038" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="180" cy="298" r="12" fill="#113038"/>
+  <circle cx="180" cy="298" r="6" fill="#5eead4"/>
+</svg>

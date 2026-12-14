@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}DocCare | Your Health, Our Priority{% endblock %}
+
+{% block content %}
+<section class="hero-band">
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <h1>Your Health,<br><span>Our Priority</span></h1>
+            <p>Book an appointment with experienced doctors and get fast, reliable healthcare services anytime.</p>
+            <div class="hero-buttons">
+                <a href="{{ url_for('book') if session.get('patient_id') else url_for('doctors') }}" class="btn btn-primary btn-lg">Book Appointment</a>
+                <a href="{{ url_for('doctors') }}" class="btn btn-outline btn-lg">Browse Doctors</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <img src="{{ url_for('static', filename='images/hero-doctor.svg') }}" alt="Experienced Doctor">
+        </div>
+    </div>
+</section>
+
+<section class="container features-section" id="services">
+    <div class="feature-grid">
+        <div class="card feature-card">
+            <div class="feature-icon">&#128269;</div>
+            <h3>Find Doctors</h3>
+            <p>Search and choose experienced specialists across multiple medical departments.</p>
+        </div>
+        <div class="card feature-card">
+            <div class="feature-icon">&#128197;</div>
+            <h3>Easy Booking</h3>
+            <p>Pick your preferred date and time slot online in just a few clicks.</p>
+        </div>
+        <div class="card feature-card">
+            <div class="feature-icon">&#9989;</div>
+            <h3>Get Confirmation</h3>
+            <p>Receive instant appointment confirmation and manage your schedule anytime.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container home-doctors">
+    <div class="section-header">
+        <div>
+            <h2>Top Specialists</h2>
+            <p class="section-subtitle">Trusted doctors ready to assist you.</p>
+        </div>
+        <a href="{{ url_for('doctors') }}" class="btn btn-outline">View All Doctors &rarr;</a>
+    </div>
+
+    <div class="doctor-grid">
+        {% for doc in doctors %}
+        <article class="card doctor-card">
+            <div class="doctor-thumb">
+                <img src="{{ url_for('static', filename='images/' + doc.image) }}" alt="{{ doc.name }}">
+            </div>
+            <div class="doctor-card-body">
+                <h3>{{ doc.name }}</h3>
+                <p class="doc-spec">{{ doc.specialization }}</p>
+                <div class="doc-rating">&#11088; {{ doc.rating }} <span>({{ doc.reviews_count }})</span></div>
+                <a href="{{ url_for('doctor_profile', doctor_id=doc.id) }}" class="btn btn-primary btn-block">View Profile</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

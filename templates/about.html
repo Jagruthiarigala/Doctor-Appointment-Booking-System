@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}About Us | DocCare{% endblock %}
+
+{% block content %}
+<div class="container page-wrap">
+    <div class="card about-card">
+        <div class="about-grid">
+            <div class="about-copy">
+                <h1>About Us</h1>
+                <p>We are committed to providing accessible, reliable healthcare services to our patients. DocCare connects patients with experienced specialists and makes scheduling clinic visits effortless.</p>
+                <p>From quick doctor discovery and real-time slot selection to instant appointment tracking, our goal is a smooth healthcare experience for everyone.</p>
+
+                <div class="about-stats">
+                    <div class="stat-box">
+                        <strong>{{ doctor_count }}+</strong>
+                        <span>Specialist Doctors</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong>5000+</strong>
+                        <span>Happy Patients</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong>{{ spec_count }}+</strong>
+                        <span>Specializations</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-visual">
+                <img src="{{ url_for('static', filename='images/about-team.svg') }}" alt="DocCare Medical Team">
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

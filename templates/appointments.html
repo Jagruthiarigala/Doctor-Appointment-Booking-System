@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}My Appointments | DocCare{% endblock %}
+
+{% block content %}
+<div class="container page-wrap">
+    <div class="section-header">
+        <div>
+            <h1>My Appointments</h1>
+            <p class="section-subtitle">Track, reschedule, or manage your scheduled visits.</p>
+        </div>
+        <a href="{{ url_for('book') }}" class="btn btn-primary">+ Book Appointment</a>
+    </div>
+
+    {% if appointments %}
+        <div class="appt-list">
+            {% for appt in appointments %}
+            <div class="card appt-row-card">
+                <div class="appt-doc-info">
+                    <img src="{{ url_for('static', filename='images/' + appt.image) }}" alt="{{ appt.doctor_name }}">
+                    <div>
+                        <h3>{{ appt.doctor_name }}</h3>
+                        <p class="doc-spec">{{ appt.specialization }}</p>
+                    </div>
+                </div>
+
+                <div class="appt-datetime">
+                    <strong>{{ appt.appointment_date }}</strong>
+                    <span>{{ appt.time_slot }}</span>
+                </div>
+
+                <div class="appt-fee">
+                    <strong>Rs. {{ appt.consultation_fee }}</strong>
+                </div>
+
+                <div class="appt-actions">
+                    <span class="status-badge status-{{ appt.status | lower }}">{{ appt.status }}</span>
+                    <a href="{{ url_for('appointment_details', appointment_id=appt.id) }}" class="btn btn-outline btn-sm">View Details</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card empty-card">
+            <p>You don't have any appointments yet.</p>
+            <a href="{{ url_for('book') }}" class="btn btn-primary">Book Your First Appointment</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

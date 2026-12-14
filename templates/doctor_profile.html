@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ doctor.name }} | DocCare{% endblock %}
+
+{% block content %}
+<div class="container page-wrap">
+    <a href="{{ url_for('doctors') }}" class="back-link">&lsaquo; Back to Doctors</a>
+
+    <div class="card profile-card">
+        <div class="profile-top">
+            <div class="profile-photo">
+                <img src="{{ url_for('static', filename='images/' + doctor.image) }}" alt="{{ doctor.name }}">
+            </div>
+            <div class="profile-main">
+                <h1>{{ doctor.name }}</h1>
+                <p class="doc-spec">{{ doctor.specialization }}</p>
+                <div class="doc-rating">&#11088; {{ doctor.rating }} <span>({{ doctor.reviews_count }} Reviews)</span></div>
+
+                <div class="profile-info-grid">
+                    <div>
+                        <span class="info-label">Experience</span>
+                        <strong>{{ doctor.experience_years }}+ Years</strong>
+                    </div>
+                    <div>
+                        <span class="info-label">Qualification</span>
+                        <strong>{{ doctor.qualification }}</strong>
+                    </div>
+                    <div>
+                        <span class="info-label">Consultation Fee</span>
+                        <strong>Rs. {{ doctor.consultation_fee }}</strong>
+                    </div>
+                    <div>
+                        <span class="info-label">Availability</span>
+                        <strong>{{ doctor.available_days }}</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-about">
+            <h3>About Doctor</h3>
+            <p>{{ doctor.bio }}</p>
+            <div class="profile-cta">
+                <a href="{{ url_for('book', doctor_id=doctor.id) }}" class="btn btn-primary btn-lg">Book Appointment</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

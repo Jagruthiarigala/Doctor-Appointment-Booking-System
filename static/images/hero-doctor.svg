@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420">
+  <defs>
+    <linearGradient id="bgHero" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#ccfbf1"/>
+    </linearGradient>
+    <linearGradient id="coatHero" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+  </defs>
+  <rect width="420" height="420" rx="28" fill="url(#bgHero)"/>
+  <circle cx="330" cy="84" r="46" fill="#99f6e4" opacity="0.55"/>
+  <circle cx="76" cy="316" r="56" fill="#bae6fd" opacity="0.5"/>
+  <!-- Medical cross badge -->
+  <rect x="316" y="48" width="54" height="54" rx="14" fill="#ffffff" opacity="0.9"/>
+  <path d="M343 62v26M330 75h26" stroke="#0d9488" stroke-width="6" stroke-linecap="round"/>
+  <!-- Hair back -->
+  <path d="M148 158c0-46 28-76 62-76s62 30 62 76v46c0 12-10 22-22 22h-80c-12 0-22-10-22-22v-46z" fill="#1e293b"/>
+  <!-- Neck -->
+  <rect x="192" y="184" width="36" height="36" rx="12" fill="#f1c29b"/>
+  <!-- Faceless Head -->
+  <ellipse cx="210" cy="144" rx="44" ry="50" fill="#f7cfb0"/>
+  <!-- Hair front -->
+  <path d="M164 134c4-32 24-52 48-52 25 0 44 20 46 50-14-14-30-20-48-18-18 2-32 10-46 20z" fill="#1e293b"/>
+  <!-- Scrubs & White Lab Coat -->
+  <path d="M110 420c6-92 42-194 100-194s94 102 100 194H110z" fill="#0d9488"/>
+  <path d="M98 420c4-98 34-202 88-206l24 68 24-68c54 4 84 108 88 206H98z" fill="url(#coatHero)" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M186 214l24 72-32-12-8-38 16-22z" fill="#e2e8f0"/>
+  <path d="M234 214l-24 72 32-12 8-38-16-22z" fill="#e2e8f0"/>
+  <!-- Pocket & badge -->
+  <rect x="242" y="298" width="44" height="50" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="250" y="274" width="28" height="16" rx="4" fill="#0d9488"/>
+  <!-- Stethoscope -->
+  <path d="M174 222c-16 42-12 88 14 106" fill="none" stroke="#0f3f46" stroke-width="7" stroke-linecap="round"/>
+  <path d="M246 222c16 42 12 88-14 106" fill="none" stroke="#0f3f46" stroke-width="7" stroke-linecap="round"/>
+  <path d="M188 328c14 10 30 10 44 0" fill="none" stroke="#0f3f46" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="210" cy="346" r="14" fill="#0f3f46"/>
+  <circle cx="210" cy="346" r="7" fill="#5eead4"/>
+</svg>
